@@ -1,0 +1,20 @@
+class Solution {
+    public List<Integer> findAnagrams(String s, String p) {
+
+        List<Integer> list = new ArrayList<>();
+        char[] pArr = p.toCharArray();
+        Arrays.sort(pArr);
+
+        for(int i =0 ; i <= s.length() - p.length();i++)
+        {
+            String sub = s.substring(i,i+p.length());
+            char[] sArr = sub.toCharArray();
+            Arrays.sort(sArr);
+            
+            if(Arrays.equals(sArr, pArr)){
+                list.add(i);
+            }
+        }
+        return list;
+    }
+}
